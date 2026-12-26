@@ -1,0 +1,37 @@
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retinal-vessel-segmentation"
+version = "0.1.0"
+description = "Retinal blood vessel segmentation using classical image processing and fuzzy logic"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "scipy",
+    "scikit-image",
+    "Pillow",
+    "matplotlib"
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = [
+    "image_reader",
+    "processing",
+    "visualization"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = [
+    "classical",
+    "classical.*",
+    "evaluation",
+    "evaluation.*",
+    "fuzzy",
+    "fuzzy.*"
+]
+namespaces = false
